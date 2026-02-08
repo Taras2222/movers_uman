@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вантажники</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="main/main.css">
+<style>
+
+</style>
+</head>
+<body>
+
+<!-- Кнопка меню -->
+<button id="menuBtn"><i class="fas fa-bars"></i></button>
+
+<!-- Боковое меню -->
+<div id="sideMenu">
+    <a href="#">Головна</a>
+    <a href="#">Послуги</a>
+    <a href="#">Фото</a>
+    <a href="#">Відповіді на запитання</a>
+    <a href="#">Контакти</a>
+    <a href="#">Про нас</a>
+</div>
+
+<!-- Заставка -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Вантажники Умань</h1>
+        <p>Знайдіть перевірених майстрів у вашому місті</p>
+        <button class="button" id="addBtn">Вантажне авто</button>
+        <button class="button" id="searchBtn">Вантажники</button>
+    </div>
+</section>
+
+<!-- Основной контейнер -->
+<div class="container">
+
+    <!-- Раздел "Наші майстри" -->
+    <h2>Наші майстри</h2>
+    <div class="masters">
+        <div class="master-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Майстер">
+            <h3>Іван Петров</h3>
+            <p>Електрик | Рейтинг: ★★★★☆</p>
+        </div>
+        <div class="master-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Майстер">
+            <h3>Олена Коваль</h3>
+            <p>Сантехнік | Рейтинг: ★★★★★</p>
+        </div>
+        <div class="master-card">
+            <img src="https://randomuser.me/api/portraits/men/55.jpg" alt="Майстер">
+            <h3>Петро Іваненко</h3>
+            <p>Грузчик | Рейтинг: ★★★★☆</p>
+        </div>
+        <div class="master-card">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Майстер">
+            <h3>Марія Сидоренко</h3>
+            <p>Електрик | Рейтинг: ★★★★★</p>
+        </div>
+        <div class="master-card">
+            <img src="https://randomuser.me/api/portraits/men/77.jpg" alt="Майстер">
+            <h3>Олександр Бондар</h3>
+            <p>Грузчик | Рейтинг: ★★★☆☆</p>
+        </div>
+    </div>
+
+    <!-- Раздел "Наші переваги" -->
+    <h2>Чому обирають нас</h2>
+    <div class="features">
+        <div class="feature-card">
+            <i class="fas fa-star"></i>
+            <h3>Перевірені майстри</h3>
+            <p>Кожен майстер має певний досвід роботи.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Умань</h3>
+            <p>Зручно шукати майстрів у вашому місті.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Швидке замовлення</h3>
+            <p>Замовити дзвінок або знайти майстра за кілька хвилин.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-headset"></i>
+            <h3>Підтримка 24/7</h3>
+            <p>Ми завжди на зв'язку для допомоги клієнтам і майстрам.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Футер -->
+<footer>
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="https://t.me/wh1techurch"><i class="fab fa-telegram"></i></a>
+    </div>
+    <p>&copy; 2025 Майстри України</p>
+</footer>
+
+<!-- Модальные окна -->
+<div id="addModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('addModal')">&times;</span>
+        <h2>Вантажне авто</h2>
+        <p>Тут можна замовити вантажне авто.</p>
+
+
+        <form class="contact-form">
+            <label for="name"></label><br>
+            <input type="text" name="name" id="name" placeholder="Ваше ім'я" required><br><br>
+
+            <label for="phone"></label><br>
+            <input type="tel" name="phone" id="phone" placeholder="000 000 0000" required><br><br>
+
+            <button type="submit">Відправити</button>
+        </form>
+
+
+    </div>
+</div>
+
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('searchModal')">&times;</span>
+        <h2>Вантажники</h2>
+        <p>Тут можна замовити вантажників</p>
+
+
+        <form class="contact-form">
+            <label for="name"></label><br>
+            <input type="text" name="name" id="name" placeholder="Ваше ім'я" required><br><br>
+
+            <label for="phone"></label><br>
+            <input type="tel" name="phone" id="phone" placeholder="000 000 0000" required><br><br>
+
+            <button type="submit">Відправити</button>
+        </form>
+
+
+
+    </div>
+</div>
+
+<script>
+// --- Боковое меню ---
+const menuBtn = document.getElementById('menuBtn');
+const sideMenu = document.getElementById('sideMenu');
+menuBtn.onclick = () => {
+    sideMenu.style.left = sideMenu.style.left === "0px" ? "-250px" : "0px";
+};
+
+// --- Модальные окна ---
+const addBtn = document.getElementById('addBtn');
+const searchBtn = document.getElementById('searchBtn');
+
+addBtn.onclick = () => { document.getElementById('addModal').style.display = 'flex'; }
+searchBtn.onclick = () => { document.getElementById('searchModal').style.display = 'flex'; }
+
+function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+}
+
+// Закрытие модалки при клике вне окна
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
